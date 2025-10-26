@@ -1,0 +1,80 @@
+{% extends "base.html.twig" %}
+
+{% block content %}
+{% include 'components/navbar.html.twig' %}
+
+<div>
+    <main class="site-container-inner">
+        <header class="headT">
+            <h1>Tickets</h1>
+        </header>
+
+        {% if success %}
+            <div class="toast">
+                Ticket {{ success }} successfully!
+            </div>
+        {% endif %}
+
+        <section class="tickets-layout">
+            <section class="tickets-create">
+                <h2>Create Ticket</h2>
+                <form method="POST" class="ticket-form">
+                    <input type="hidden" name="action" value="create">
+                    
+                    <label>Title</label>
+                    <input type="text" name="title" required>
+                    
+                    <label>Status</label>
+                    <select name="status" required>
+                        <option value="open">Open</option>
+                        <option value="in_progress">In Progress</option>
+                        <option value="closed">Closed</option>
+                    </select>
+                    
+                    <label>Description (optional)</label>
+                    <textarea name="description" rows="4"></textarea>
+                    
+                    <div class="form-actions">
+                        <button class="btn-primary" type="submit">Save</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="tickets-list">
+                <h2>All Tickets</h2>
+
+                {% if tickets is empty %}
+                    <p>No tickets yet.</p>
+                {% endif %}
+
+                <div class="cards">
+                    {% for ticket in tickets %}
+                        <article class="ticket-card">
+                            <div class="ticket-head">
+                                <strong>{{ ticket.title }}</strong>
+                                <span class="tag tag-{{ ticket.status }}">{{ ticket.status }}</span>
+                            </div>
+
+                            {% if ticket.description %}
+                                <p>{{ ticket.description }}</p>
+                            {% endif %}
+
+                            <footer class="ticket-meta">
+                                <small>{{ ticket.createdAt|date('Y-m-d H:i') }}</small>
+                                <div class="card-actions">
+                                    <form method="POST" style="display: inline;">
+                                        <input type="hidden" name="action" value="delete">
+                                        <input type="hidden" name="ticket_id" value="{{ ticket.id }}">
+                                        <button type="submit" class="btn-danger" onclick="return confirm('Delete this ticket?')">Delete</button>
+                                    </form>
+                                </div>
+                            </footer>
+                        </article>
+                    {% endfor %}
+                </div>
+            </section>
+        </section>
+    </main>
+    <div class="decor-circle decor-circle--large" aria-hidden="true"></div>
+</div>
+{% endblock %}

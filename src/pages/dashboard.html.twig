@@ -1,0 +1,41 @@
+{% extends "base.html.twig" %}
+
+{% block content %}
+{% include 'components/navbar.html.twig' %}
+
+<div>
+    <main class="dashboard" role="main">
+        <header class="dashboard-header">
+            <h1>Dashboard</h1>
+            <p class="muted">Overview of your ticket activities</p>
+        </header>
+
+        <section class="stats-grid" aria-label="Ticket statistics">
+            <article class="stat-card">
+                <h3>Total Tickets</h3>
+                <p>{{ stats.total }}</p>
+            </article>
+
+            <article class="stat-card status-open">
+                <h3>Open</h3>
+                <p>{{ stats.open }}</p>
+            </article>
+
+            <article class="stat-card status-progress">
+                <h3>In Progress</h3>
+                <p>{{ stats.in_progress }}</p>
+            </article>
+
+            <article class="stat-card status-closed">
+                <h3>Closed</h3>
+                <p>{{ stats.closed }}</p>
+            </article>
+        </section>
+
+        <section class="dashboard-actions">
+            <a href="/tickets" class="btn-primary">Manage Tickets</a>
+        </section>
+    </main>
+    <div class="decor-circle decor-circle--large" aria-hidden="true"></div>
+</div>
+{% endblock %}

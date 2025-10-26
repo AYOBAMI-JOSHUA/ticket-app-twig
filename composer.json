@@ -1,0 +1,12 @@
+{
+    "name": "hp/ticket-app-twig",
+    "authors": [
+        {
+            "name": "AYOBAMI-JOSHUA",
+            "email": "ayobamij89@gmail.com"
+        }
+    ],
+    "require": {
+        "twig/twig": "^3.0"
+    }
+}

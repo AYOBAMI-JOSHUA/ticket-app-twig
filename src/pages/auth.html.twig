@@ -1,0 +1,31 @@
+{% extends "base.html.twig" %}
+
+{% block content %}
+<main class="auth-layout" role="main" aria-label="Authentication pages">
+    <section class="auth-box">
+        <h2 class="auth-title">{{ isLogin ? 'Login' : 'Sign up' }}</h2>
+        <form method="POST" novalidate aria-label="{{ isLogin ? 'Login form' : 'Signup form' }}">
+            
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" required>
+            
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password" required>
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+
+            <div class="auth-actions">
+                <button class="btn-primary" type="submit">{{ isLogin ? 'Login' : 'Sign up' }}</button>
+                {% if isLogin %}
+                    <a href="/auth/signup" class="btn-outline">Sign up</a>
+                {% else %}
+                    <a href="/auth/login" class="btn-outline">Login</a>
+                {% endif %}
+            </div>
+        </form>
+    </section>
+    <div class="decor-circle decor-circle--large" aria-hidden="true"></div>
+</main>
+{% endblock %}

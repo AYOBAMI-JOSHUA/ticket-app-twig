@@ -1,0 +1,17 @@
+<header class="topbar" role="banner">
+    <nav class="site-contain" role="navigation" aria-label="Main Navigation">
+        <div class="nav-left">
+            <span class="brand">SwiftTix</span>
+        </div>
+
+        <ul class="nav-links desktop-nav">
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/tickets">Tickets</a></li>
+            {% if _SESSION.ticketapp_session is defined %}
+                <li><a href="/logout" class="logout-btn">Logout</a></li>
+            {% else %}
+                <li><a href="/auth/login">Login</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+</header>
